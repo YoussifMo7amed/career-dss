@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cdss.p4.SplashController" styleClass="main-bg">
+    <VBox alignment="CENTER" spacing="30">
+        <!-- Modern Logo Shape -->
+        <StackPane>
+            <Circle radius="60" fill="transparent" stroke="#00d2ff" strokeWidth="3" />
+            <Circle radius="50" fill="transparent" stroke="#3a7bd5" strokeWidth="2" strokeDashArray="10, 5" />
+            <Text text="DSS" fill="WHITE" style="-fx-font-size: 30; -fx-font-weight: bold;" />
+        </StackPane>
+        
+        <VBox alignment="CENTER" spacing="10">
+            <Text text="University Path Finder" styleClass="title-text" />
+            <Text text="Advanced Career Decision Support System" styleClass="subtitle-text" />
+        </VBox>
+        
+        <Region prefHeight="40" />
+        
+        <Button text="ENTER PLATFORM" onAction="#enter" styleClass="btn-primary" prefWidth="250" />
+        
+        <Text text="v2.0 • Premium Edition" fill="#475569" style="-fx-font-size: 11;" />
+    </VBox>
+</StackPane>

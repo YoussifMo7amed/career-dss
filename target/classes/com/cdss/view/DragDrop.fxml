@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cdss.p4.DragDropController" styleClass="main-bg" spacing="0">
+    <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 30; -fx-background-color: rgba(0,0,0,0.2);">
+        <Button text="← BACK" onAction="#back" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;" />
+        <VBox>
+            <Text text="Phase 2: Priority Mapping" fill="WHITE" style="-fx-font-size: 24; -fx-font-weight: bold;" />
+            <Text text="Drag departments into priority zones to refine the DSS scoring model." fill="#94a3b8" />
+        </VBox>
+    </HBox>
+
+    <HBox spacing="40" style="-fx-padding: 30;" alignment="CENTER" VBox.vgrow="ALWAYS">
+        <!-- Sources -->
+        <VBox spacing="20" alignment="TOP_CENTER" prefWidth="300">
+            <Text text="AVAILABLE DEPARTMENTS" fill="#00d2ff" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+            <FlowPane fx:id="sourceContainer" hgap="12" vgap="12" styleClass="glass-card" prefHeight="500" alignment="CENTER" />
+        </VBox>
+
+        <!-- Drop Zones -->
+        <VBox spacing="20" alignment="TOP_CENTER" HBox.hgrow="ALWAYS">
+            <HBox spacing="20" VBox.vgrow="ALWAYS">
+                <!-- High Priority -->
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <Text text="HIGH PRIORITY (+15%)" fill="#ef4444" style="-fx-font-weight: bold;" />
+                    <VBox fx:id="highZone" styleClass="drop-zone" alignment="CENTER" spacing="10" minHeight="150" />
+                </VBox>
+                
+                <!-- Med Priority -->
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <Text text="MEDIUM PRIORITY (+7%)" fill="#f59e0b" style="-fx-font-weight: bold;" />
+                    <VBox fx:id="medZone" styleClass="drop-zone" alignment="CENTER" spacing="10" minHeight="150" />
+                </VBox>
+
+                <!-- Low Priority -->
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <Text text="LOW PRIORITY (+2%)" fill="#10b981" style="-fx-font-weight: bold;" />
+                    <VBox fx:id="lowZone" styleClass="drop-zone" alignment="CENTER" spacing="10" minHeight="150" />
+                </VBox>
+            </HBox>
+            
+            <VBox styleClass="glass-card" spacing="10">
+                <Text text="Strategic Note" fill="WHITE" style="-fx-font-weight: bold;" />
+                <Text text="These priorities represent your personal preference weight. The DSS will combine these with your analytical test scores to find the most balanced recommendation." fill="#94a3b8" wrappingWidth="600" />
+            </VBox>
+            
+            <Button text="GENERATE ANALYTICAL REPORT" onAction="#calculate" styleClass="btn-primary" prefWidth="400" />
+        </VBox>
+    </HBox>
+</VBox>

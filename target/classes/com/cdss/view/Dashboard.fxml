@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cdss.p4.DashboardController" styleClass="main-bg" spacing="0">
+    <!-- Sidebar -->
+    <VBox prefWidth="280" styleClass="sidebar">
+        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40 0 40 0;">
+            <Circle radius="30" fill="#00d2ff" />
+            <Text text="DSS ENGINE" fill="WHITE" style="-fx-font-weight: bold; -fx-font-size: 16;" />
+        </VBox>
+        
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <Button text="DASHBOARD" styleClass="nav-button, nav-button-active" maxWidth="Infinity" />
+            <Button text="ASSESSMENT" onAction="#startAssessment" styleClass="nav-button" maxWidth="Infinity" />
+            <Button text="HISTORY" onAction="#goToHistory" styleClass="nav-button" maxWidth="Infinity" />
+            <Button text="ABOUT" onAction="#goToAbout" styleClass="nav-button" maxWidth="Infinity" />
+        </VBox>
+        
+        <VBox style="-fx-padding: 20;" alignment="CENTER">
+            <Text text="Presentation Mode" fill="#475569" style="-fx-font-size: 12;" />
+        </VBox>
+    </VBox>
+    
+    <!-- Content -->
+    <VBox HBox.hgrow="ALWAYS" spacing="30" style="-fx-padding: 40;">
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <VBox>
+                <Text text="Welcome to CDSS v2.0" styleClass="title-text" />
+                <Text fx:id="studentGreeting" text="Current Session: Guest Student" styleClass="subtitle-text" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField fx:id="nameField" promptText="Enter Student Name" prefWidth="250" style="-fx-background-color: rgba(255,255,255,0.1); -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 10 20;" />
+        </HBox>
+        
+        <HBox spacing="25">
+            <VBox styleClass="glass-card" HBox.hgrow="ALWAYS" spacing="15">
+                <Text text="Analytical Overview" fill="WHITE" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+                <Text text="Our transparent weighted scoring model analyzes 20+ dimensions to ensure academic alignment." fill="#94a3b8" wrappingWidth="300" />
+                <Button text="START NEW ASSESSMENT" onAction="#startAssessment" styleClass="btn-primary" />
+            </VBox>
+            
+            <VBox styleClass="glass-card" prefWidth="350" spacing="15">
+                <Text text="Quick Stats" fill="WHITE" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+                <HBox spacing="20">
+                    <VBox alignment="CENTER" spacing="5">
+                        <Text text="6" fill="#00d2ff" style="-fx-font-size: 24; -fx-font-weight: bold;" />
+                        <Text text="Departments" fill="#94a3b8" style="-fx-font-size: 10;" />
+                    </VBox>
+                    <Separator orientation="VERTICAL" />
+                    <VBox alignment="CENTER" spacing="5">
+                        <Text text="20" fill="#00d2ff" style="-fx-font-size: 24; -fx-font-weight: bold;" />
+                        <Text text="Questions" fill="#94a3b8" style="-fx-font-size: 10;" />
+                    </VBox>
+                    <Separator orientation="VERTICAL" />
+                    <VBox alignment="CENTER" spacing="5">
+                        <Text text="100%" fill="#00d2ff" style="-fx-font-size: 24; -fx-font-weight: bold;" />
+                        <Text text="Explainable" fill="#94a3b8" style="-fx-font-size: 10;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </HBox>
+        
+        <VBox VBox.vgrow="ALWAYS" styleClass="glass-card" spacing="20">
+            <Text text="University Departments Ecosystem" fill="WHITE" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+            <FlowPane hgap="15" vgap="15">
+                <VBox style="-fx-background-color: rgba(0,210,255,0.1); -fx-padding: 15; -fx-background-radius: 15; -fx-min-width: 150;">
+                    <Text text="CS" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text text="Theory &amp; Dev" fill="WHITE" style="-fx-font-size: 10;" />
+                </VBox>
+                <VBox style="-fx-background-color: rgba(0,210,255,0.1); -fx-padding: 15; -fx-background-radius: 15; -fx-min-width: 150;">
+                    <Text text="AI" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text text="Data &amp; Logic" fill="WHITE" style="-fx-font-size: 10;" />
+                </VBox>
+                <VBox style="-fx-background-color: rgba(0,210,255,0.1); -fx-padding: 15; -fx-background-radius: 15; -fx-min-width: 150;">
+                    <Text text="IS" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text text="Systems &amp; Biz" fill="WHITE" style="-fx-font-size: 10;" />
+                </VBox>
+                <VBox style="-fx-background-color: rgba(0,210,255,0.1); -fx-padding: 15; -fx-background-radius: 15; -fx-min-width: 150;">
+                    <Text text="NW" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text text="Infrastructure" fill="WHITE" style="-fx-font-size: 10;" />
+                </VBox>
+                <VBox style="-fx-background-color: rgba(0,210,255,0.1); -fx-padding: 15; -fx-background-radius: 15; -fx-min-width: 150;">
+                    <Text text="SEC" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text text="Risk &amp; Safety" fill="WHITE" style="-fx-font-size: 10;" />
+                </VBox>
+                <VBox style="-fx-background-color: rgba(0,210,255,0.1); -fx-padding: 15; -fx-background-radius: 15; -fx-min-width: 150;">
+                    <Text text="SC" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text text="Math &amp; Physics" fill="WHITE" style="-fx-font-size: 10;" />
+                </VBox>
+            </FlowPane>
+        </VBox>
+    </VBox>
+</HBox>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cdss.p5.HistoryController" styleClass="main-bg" spacing="0">
+    <VBox prefWidth="280" styleClass="sidebar">
+        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40 0 40 0;">
+            <Text text="HISTORY" fill="WHITE" style="-fx-font-weight: bold; -fx-font-size: 16;" />
+        </VBox>
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <Button text="DASHBOARD" onAction="#goHome" styleClass="nav-button" maxWidth="Infinity" />
+            <Button text="NEW ASSESSMENT" onAction="#restart" styleClass="nav-button" maxWidth="Infinity" />
+        </VBox>
+    </VBox>
+
+    <VBox HBox.hgrow="ALWAYS" spacing="25" style="-fx-padding: 40;">
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <Text text="Assessment History Search" styleClass="title-text" />
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField fx:id="searchField" promptText="Search by name or department..." prefWidth="300" style="-fx-background-radius: 20; -fx-background-color: rgba(255,255,255,0.1); -fx-text-fill: white;" />
+        </HBox>
+        
+        <VBox styleClass="glass-card" VBox.vgrow="ALWAYS" spacing="20">
+            <TableView fx:id="historyTable" prefHeight="500" style="-fx-background-color: transparent;">
+                <columns>
+                    <TableColumn fx:id="nameCol" prefWidth="200" text="Student Name" />
+                    <TableColumn fx:id="dateCol" prefWidth="180" text="Assessment Date" />
+                    <TableColumn fx:id="topCol" prefWidth="200" text="Recommended Dept" />
+                    <TableColumn fx:id="scoreCol" prefWidth="120" text="Confidence" />
+                    <TableColumn fx:id="actionCol" prefWidth="150" text="Actions" />
+                </columns>
+            </TableView>
+        </VBox>
+        
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+            <Button text="CLEAR ALL HISTORY" onAction="#clearHistory" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 10 25; -fx-cursor: hand;" />
+        </HBox>
+    </VBox>
+</HBox>

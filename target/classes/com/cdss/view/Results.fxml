@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cdss.p5.ResultsController" styleClass="main-bg" spacing="0">
+    <VBox prefWidth="280" styleClass="sidebar">
+        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40 0 40 0;">
+            <Text text="RESULTS" fill="WHITE" style="-fx-font-weight: bold; -fx-font-size: 16;" />
+        </VBox>
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <Button text="NEW ASSESSMENT" onAction="#restart" styleClass="nav-button" maxWidth="Infinity" />
+            <Button text="DASHBOARD" onAction="#goHome" styleClass="nav-button" maxWidth="Infinity" />
+            <Button text="HISTORY" onAction="#goHistory" styleClass="nav-button" maxWidth="Infinity" />
+        </VBox>
+    </VBox>
+
+    <VBox HBox.hgrow="ALWAYS" spacing="25" style="-fx-padding: 30;">
+        <Text text="DSS Recommendation Analysis" styleClass="title-text" />
+        
+        <HBox spacing="25">
+            <!-- Top Recommendation Card -->
+            <VBox styleClass="glass-card" prefWidth="400" spacing="15" alignment="TOP_CENTER" style="-fx-border-color: #00d2ff;">
+                <Text text="TOP MATCH" fill="#00d2ff" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                <Text fx:id="topDeptTitle" text="Computer Science" fill="WHITE" style="-fx-font-size: 26; -fx-font-weight: bold;" />
+                <Text fx:id="topDeptScore" text="98.5%" fill="#00d2ff" style="-fx-font-size: 40; -fx-font-weight: bold;" />
+                <Separator style="-fx-opacity: 0.1;" />
+                <Text fx:id="explanationText" fill="#94a3b8" wrappingWidth="350" textAlignment="CENTER" />
+                <Button text="VIEW DEPARTMENT DETAILS" onAction="#viewDetails" styleClass="btn-primary" />
+            </VBox>
+            
+            <!-- Comparison Chart -->
+            <VBox styleClass="glass-card" HBox.hgrow="ALWAYS" spacing="15">
+                <Text text="Departmental Comparison" fill="WHITE" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+                <BarChart fx:id="scoreChart" legendVisible="false" prefHeight="250" style="-fx-background-color: transparent;">
+                    <xAxis><CategoryAxis side="BOTTOM" tickLabelFill="#94a3b8" /></xAxis>
+                    <yAxis><NumberAxis side="LEFT" tickLabelFill="#94a3b8" autoRanging="false" upperBound="100" lowerBound="0" /></yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+        
+        <HBox spacing="25" VBox.vgrow="ALWAYS">
+            <VBox styleClass="glass-card" prefWidth="500" spacing="15">
+                <Text text="DSS Strength Mapping" fill="WHITE" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+                <Text fx:id="strengthsText" fill="#94a3b8" wrappingWidth="450" />
+                <Separator style="-fx-opacity: 0.1;" />
+                <Text text="Improvement Roadmap" fill="WHITE" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+                <Text fx:id="improvementsText" fill="#94a3b8" wrappingWidth="450" />
+            </VBox>
+            
+            <VBox styleClass="glass-card" HBox.hgrow="ALWAYS" spacing="15">
+                <Text text="Alternative Path Ranking" fill="WHITE" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+                <VBox fx:id="alternativesBox" spacing="10" />
+            </VBox>
+        </HBox>
+    </VBox>
+</HBox>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cdss.p5.AboutController" styleClass="main-bg" spacing="0">
+    <VBox prefWidth="280" styleClass="sidebar">
+        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40 0 40 0;">
+            <Text text="ABOUT" fill="WHITE" style="-fx-font-weight: bold; -fx-font-size: 16;" />
+        </VBox>
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <Button text="DASHBOARD" onAction="#back" styleClass="nav-button" maxWidth="Infinity" />
+        </VBox>
+    </VBox>
+
+    <VBox HBox.hgrow="ALWAYS" spacing="25" style="-fx-padding: 40;">
+        <Text text="Project Documentation &amp; Team" styleClass="title-text" />
+        
+        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;">
+            <VBox spacing="25">
+                <VBox styleClass="glass-card" spacing="15">
+                    <Text text="Decision Support System Model" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text text="The CDSS uses a Multi-Criteria Decision Making (MCDM) model with a weighted sum utility function. It compares 20 user input dimensions across coding, logic, math, and data interest against idealized departmental profiles." fill="WHITE" wrappingWidth="700" lineSpacing="1.4" />
+                </VBox>
+                
+                <VBox styleClass="glass-card" spacing="15">
+                    <Text text="Team Responsibilities (p0-p5)" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <GridPane hgap="30" vgap="15">
+                        <Text text="Teammate 1 (p0):" fill="#94a3b8" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Text text="App Bootstrap, Modern Navigation, Session Config" fill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        
+                        <Text text="Teammate 2 (p1):" fill="#94a3b8" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Text text="Domain Models (Student, Department, Result)" fill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        
+                        <Text text="Teammate 3 (p2):" fill="#94a3b8" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <Text text="MySQL Persistence, JDBC Repositories, Schema" fill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        
+                        <Text text="Teammate 4 (p3):" fill="#94a3b8" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <Text text="DSS Scoring Engine, Weighted Calculations" fill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        
+                        <Text text="Teammate 5 (p4):" fill="#94a3b8" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                        <Text text="Premium UI Implementation, Drag-and-Drop UX" fill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        
+                        <Text text="Teammate 6 (p5):" fill="#94a3b8" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                        <Text text="Analytical Results, History Engine, Data Viz" fill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                    </GridPane>
+                </VBox>
+                
+                <VBox styleClass="glass-card" spacing="15">
+                    <Text text="Technology Stack" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text text="• Java 17+ (Advanced Desktop Development)&#10;• JavaFX 17 (Modern UI Framework)&#10;• MySQL 8.0 (Relational Database Management)&#10;• Maven (Dependency &amp; Build Orchestration)" fill="WHITE" lineSpacing="1.4" />
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+</HBox>

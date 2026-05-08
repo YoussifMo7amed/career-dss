@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cdss.p5.DetailsController" styleClass="main-bg" spacing="0">
+    <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 30; -fx-background-color: rgba(0,0,0,0.2);">
+        <Button text="← BACK TO RESULTS" onAction="#back" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;" />
+        <Text fx:id="titleText" fill="WHITE" style="-fx-font-size: 24; -fx-font-weight: bold;" />
+    </HBox>
+
+    <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;">
+        <VBox spacing="25" style="-fx-padding: 40;">
+            <VBox styleClass="glass-card" spacing="15">
+                <Text text="Departmental Overview" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                <Text fx:id="descText" fill="WHITE" wrappingWidth="900" lineSpacing="1.5" style="-fx-font-size: 16;" />
+            </VBox>
+            
+            <HBox spacing="25">
+                <VBox styleClass="glass-card" HBox.hgrow="ALWAYS" spacing="15">
+                    <Text text="Ideal Student Profile" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text fx:id="studentText" fill="WHITE" wrappingWidth="400" />
+                </VBox>
+                <VBox styleClass="glass-card" HBox.hgrow="ALWAYS" spacing="15">
+                    <Text text="Core Skills &amp; Tech" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                    <Text fx:id="skillsText" fill="WHITE" wrappingWidth="400" />
+                </VBox>
+            </HBox>
+            
+            <VBox styleClass="glass-card" spacing="15">
+                <Text text="Curriculum Highlights" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                <Text fx:id="subjectsText" fill="WHITE" wrappingWidth="900" />
+            </VBox>
+            
+            <VBox styleClass="glass-card" spacing="15">
+                <Text text="Career Opportunities" fill="#00d2ff" style="-fx-font-weight: bold;" />
+                <Text fx:id="careerText" fill="WHITE" wrappingWidth="900" />
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cdss.p5.CareerDetailController">
+    <top>
+        <VBox styleClass="sidebar" style="-fx-padding: 30;">
+            <Text fx:id="titleText" fill="WHITE" style="-fx-font-size: 28; -fx-font-weight: bold;" text="Career Profile" />
+            <Text fill="#bdc3c7" text="Detailed breakdown of the selected career path." />
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="25" style="-fx-padding: 40;">
+            <HBox spacing="25">
+                <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+                    <Text styleClass="title-text" text="Overview" />
+                    <Text fx:id="descText" wrappingWidth="450" lineSpacing="1.4" />
+                </VBox>
+                <VBox styleClass="card" prefWidth="300" spacing="15">
+                    <Text styleClass="title-text" text="Key Skills" />
+                    <Label fx:id="skillsLabel" wrapText="true" />
+                </VBox>
+            </HBox>
+            
+            <VBox styleClass="card" spacing="15">
+                <Text styleClass="title-text" text="Professional Context" />
+                <GridPane hgap="40" vgap="15">
+                    <Label text="Personality Fit:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label fx:id="personalityLabel" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    
+                    <Label text="Daily Tasks:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label fx:id="tasksLabel" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                </GridPane>
+            </VBox>
+            
+            <Button onAction="#back" styleClass="secondary-button" text="Back to Results" />
+        </VBox>
+    </center>
+</BorderPane>
